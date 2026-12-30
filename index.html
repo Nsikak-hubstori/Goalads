@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goalads - Get Paid To Post</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:#0b1220;color:#fff}
+.page{display:none;min-height:100vh;padding:24px;max-width:720px;margin:auto}.page.active{display:block}
+h1{font-size:42px}h2{font-size:30px}p{line-height:1.6;color:#dbeafe;font-size:17px}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#22c55e;color:#fff;font-size:18px;font-weight:bold;margin-top:16px}
+.btn2{background:#1e293b}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+.box{padding:22px 8px;background:#1e293b;border:2px solid #334155;border-radius:16px;text-align:center}
+.box.sel{background:#14532d;border-color:#22c55e}
+.card{background:#111827;border:1px solid #334155;padding:18px;border-radius:16px;margin:14px 0}
+input{width:100%;padding:16px;border-radius:12px;border:1px solid #475569;font-size:16px;color:#111;background:#fff}
+label{display:block;font-weight:bold;margin:14px 0 8px}
+.small{font-size:13px;color:#93c5fd;text-align:center;margin:18px 0;text-decoration:underline}
+.rate{font-size:20px;font-weight:bold;color:#4ade80}
+img.hero{width:100%;height:260px;object-fit:cover;border-radius:20px;margin:18px 0}
+img.cardImg{width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:12px}
+.reveal{opacity:0;transform:translateY(40px)}
+.badge{display:inline-block;background:#14532d;color:#4ade80;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+.warn{color:#fbbf24;font-size:14px}
+#chatBtn{position:fixed;right:18px;bottom:18px;background:#2563eb;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold;display:none;z-index:9}
+#chatBox{display:none;position:fixed;right:14px;bottom:74px;width:92%;max-width:360px;background:#fff;color:#111827;border-radius:16px;padding:16px;z-index:10}
+#msgs{height:200px;overflow:auto;background:#f1f5f9;padding:10px;border-radius:10px;margin-bottom:10px}
+#msgs p{color:#111827;font-size:16px;margin:10px 0}
+</style></head><body>
+
+<section id="p1" class="page active">
+<h1 class="anim">Welcome to Goalads</h1>
+<img class="hero anim" src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=1000&auto=format&fit=crop">
+<p class="anim">Get paid to post about brands on your social media.</p>
+<p class="anim">Turn your views into real earnings, on every platform you use.</p>
+<button class="btn anim" onclick="go(2)">Continue</button></section>
+
+<section id="p2" class="page"><h2>Choose Your Niche</h2><p>Pick what you are good at promoting.</p>
+<button class="btn btn2" onclick="chooseAll()">Choose All</button><div class="grid" id="niches"></div>
+<button class="btn" onclick="saveNiches()">Continue</button><div class="small" onclick="go(3)">Go back to home page</div></section>
+
+<section id="p3" class="page"><h1 class="reveal">Goalads</h1>
+<img class="hero reveal" src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1000&auto=format&fit=crop">
+<p class="reveal"><b>What is Goalads?</b><br>Goalads connects users and advertisers. Advertisers pay you to post about them on your social media pages. You earn for every 1,000 views your post gets, on every platform.</p>
+
+<h2 class="reveal">Why People Choose Goalads Than Other Ads</h2>
+<div class="card reveal"><img class="cardImg" src="https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?w=1000&auto=format&fit=crop"><b>You Earn From Views, Not Followers</b><p>Other ads platforms reject small pages. On Goalads, even a small page earns, because advertisers pay for every 1,000 views.</p></div>
+<div class="card reveal"><b>Every Platform Counts</b><p>Post the same ad on TikTok, Facebook, Instagram, X, YouTube and more. Every view on every platform is paid.</p></div>
+<div class="card reveal"><img class="cardImg" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1000&auto=format&fit=crop"><b>Higher Pay For High Value Niches</b><p>Crypto, betting and forex advertisers pay more because one customer is worth more to them. That money goes to you.</p></div>
+<div class="card reveal"><b>No Product To Sell Yourself</b><p>You only post. The advertiser handles their product, support and customers.</p></div>
+
+<div class="card reveal"><div class="rate">Crypto: $10 - $15</div><p>For every 1,000 views. Highest paying.</p></div>
+<div class="card reveal"><div class="rate">Betting &amp; Forex: $7 - $10</div><p>For every 1,000 views on any social media.</p></div>
+<div class="card reveal"><div class="rate">AI, Music, Movies &amp; Others: $5</div><p>For every 1,000 views.</p></div>
+<p class="reveal">There are many launched and unlaunched companies advertising on Goalads. Simply pick an ad you are good with and start promoting.</p>
+<div class="card reveal"><b>1. Best: Record Yourself</b><p>Show your face and talk about the ad you chose. This earns real money and advertisers trust you more.</p></div>
+<div class="card reveal"><img class="cardImg" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1000&auto=format&fit=crop"><b>2. Use AI Video - Earn Double</b><p>Use an AI tool from our advertisers to make your video. Leave the watermark, or say "I made this video with [AI Name]", and you get paid double.</p></div>
+<div class="card reveal"><b>3. Write-Up Post</b><p>Promote with just text. Allowed, but pays smaller than video.</p></div>
+<button class="btn" onclick="go(4)">Continue</button></section>
+
+<section id="p4" class="page">
+<span class="badge">MOST RECOMMENDED</span>
+<h2>We Register With TrustSocial</h2>
+<p>TrustSocial is our most recommended verification method. It is fast, professional, and your Goalads account is approved without delay.</p>
+<label>Paste your TrustSocial link</label>
+<input id="tsLink" placeholder="">
+<button class="btn" onclick="registerUser()">Register With TrustSocial</button>
+
+<h2 style="margin-top:36px">We Also Use These Sites To Register</h2>
+<p>You can also register with any of these sites below, one by one.</p>
+
+<div class="card"><b>NotAnAI</b><p>notanai.co</p><label>Paste your NotAnAI link</label><input id="linkNotAnAI" placeholder=""><button class="btn btn2" onclick="otherRegister('NotAnAI','linkNotAnAI')">Register With NotAnAI</button><p class="warn">Error may occur due to your location. Verification may take a few days.</p></div>
+
+<div class="card"><b>World ID</b><p>world.org</p><label>Paste your World ID link</label><input id="linkWorld" placeholder=""><button class="btn btn2" onclick="otherRegister('World ID','linkWorld')">Register With World ID</button><p class="warn">Error may occur due to your location. Verification may take a few days.</p></div>
+
+<div class="card"><b>Proof of Humanity</b><p>proofofhumanity.id</p><label>Paste your Proof of Humanity link</label><input id="linkPoH" placeholder=""><button class="btn btn2" onclick="otherRegister('Proof of Humanity','linkPoH')">Register With Proof of Humanity</button><p class="warn">Error may occur due to your location. Verification may take a few days.</p></div>
+
+<div class="card"><b>Civic</b><p>civic.com</p><label>Paste your Civic link</label><input id="linkCivic" placeholder=""><button class="btn btn2" onclick="otherRegister('Civic','linkCivic')">Register With Civic</button><p class="warn">Error may occur due to your location. Verification may take a few days.</p></div>
+
+<div class="small" onclick="go(3)">Go back to home page</div></section>
+
+<section id="p5" class="page"><p>Earnings: <b id="earn">$0.00</b></p>
+<h2>Your Ads Page Will Be Ready In A Week</h2>
+<p>Our advertisers are sponsoring your page based on your niches. While you wait, earn with referrals.</p>
+<div class="card"><b>Earn $1.50 for every referral signup.</b><p>Advertisers will rank you higher based on your referrals.</p>
+<input id="refLink" readonly><button class="btn" onclick="copyRef()">Copy My Referral Link</button></div>
+<div class="small" onclick="go(3)">Go back to home page</div></section>
+
+<button id="chatBtn" onclick="toggleChat()">Chat With Us</button>
+<div id="chatBox"><b>Chat With Us</b><div id="msgs"></div>
+<input id="chatInput" placeholder="Type message..."><button class="btn" onclick="sendChat()">Send</button></div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.fromTo(".anim",{opacity:0,y:40},{opacity:1,y:0,duration:1,stagger:.25,ease:"power3.out"});
+function animateHome(){
+ gsap.utils.toArray("#p3 .reveal").forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:.9,ease:"power3.out",
+   scrollTrigger:{trigger:el,start:"top 88%"}});
+ });
+ ScrollTrigger.refresh();
+}
+const GOALADS_URL="https://aubpxyvjvbxazcmclkhz.supabase.co";
+const GOALADS_KEY="sb_publishable_bViFCykoS4ApNwwynnGuTA_56C0ea3J";
+const TS_URL="https://frizzrogvabprbwlibgc.supabase.co";
+const TS_KEY="sb_publishable_aFrClDOKwq-60eHJ7tPZnQ_slIFd5Vr";
+function headers(key){return {"apikey":key,"Authorization":"Bearer "+key,"Content-Type":"application/json","Prefer":"return=representation"}}
+let visitor=localStorage.getItem('visitor_id');
+if(!visitor){visitor='v_'+Math.random().toString(36).slice(2)+Date.now();localStorage.setItem('visitor_id',visitor)}
+const ref=new URLSearchParams(location.search).get('ref');
+if(ref){localStorage.setItem('goalads_ref',ref.toLowerCase());
+ fetch(GOALADS_URL+"/rest/v1/referral_clicks",{method:"POST",headers:headers(GOALADS_KEY),body:JSON.stringify({visitor_id:visitor,referrer_username:ref.toLowerCase()})});}
+const list=["Video Games","Betting","Crypto","Forex","Music","Business","Organizations","Websites","AI Tools","Movies","Entertainment","Others"];
+list.forEach(n=>{let d=document.createElement('div');d.className='box';d.textContent=n;d.onclick=()=>d.classList.toggle('sel');document.getElementById('niches').appendChild(d)});
+function chooseAll(){document.querySelectorAll('.box').forEach(b=>b.classList.add('sel'))}
+function saveNiches(){let s=[...document.querySelectorAll('.box.sel')].map(b=>b.textContent);if(!s.length)return alert('Choose at least one niche');localStorage.setItem('niches',JSON.stringify(s));go(3)}
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');document.getElementById('chatBtn').style.display=n===3?'block':'none';if(n!==3)document.getElementById('chatBox').style.display='none';scrollTo(0,0);if(n===3)setTimeout(animateHome,100)}
+function otherRegister(name,id){let v=document.getElementById(id).value.trim();if(!v)return alert('Paste your '+name+' link first');alert(name+' verification received. Error may occur due to your location, and verification may take a few days. For fast approval, register with TrustSocial above.')}
+async function registerUser(){
+ let link=document.getElementById('tsLink').value.trim();
+ if(!link.includes('trustsocial'))return alert('Paste valid TrustSocial link');
+ let username=link.split('/').filter(Boolean).pop().replace('@','').toLowerCase();
+ let r=await fetch(TS_URL+"/rest/v1/profiles?or=(username.eq."+username+",profile_slug.eq."+username+")&select=*",{headers:headers(TS_KEY)});
+ let data=await r.json();if(!data.length)return alert('TrustSocial link not found. Verify on TrustSocial first.');
+ let p=data[0];let niches=JSON.parse(localStorage.getItem('niches')||'[]');
+ let res=await fetch(GOALADS_URL+"/rest/v1/rpc/register_goalads_user",{method:"POST",headers:headers(GOALADS_KEY),
+ body:JSON.stringify({p_trustsocial_link:link,p_username:username,p_full_name:p.full_name||username,p_niches:niches,p_referred_by:localStorage.getItem('goalads_ref'),p_trust_score:p.trust_score||0})});
+ let user=await res.json();if(!res.ok)return alert('Registration error: '+JSON.stringify(user));
+ localStorage.setItem('goalads_username',username);
+ document.getElementById('earn').textContent='$'+Number(user.total_earnings||0).toFixed(2);
+ document.getElementById('refLink').value=location.origin+location.pathname+'?ref='+username;go(5);
+}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('refLink').value);alert('Copied')}
+let chatId=null;
+async function getChat(){let r=await fetch(GOALADS_URL+"/rest/v1/chats?visitor_id=eq."+visitor+"&select=*",{headers:headers(GOALADS_KEY)});let d=await r.json();if(d.length){chatId=d[0].id;return}
+ let res=await fetch(GOALADS_URL+"/rest/v1/chats",{method:"POST",headers:headers(GOALADS_KEY),body:JSON.stringify({visitor_id:visitor,username:localStorage.getItem('goalads_username')})});let c=await res.json();chatId=c[0].id}
+async function loadChat(){await getChat();let r=await fetch(GOALADS_URL+"/rest/v1/chat_messages?chat_id=eq."+chatId+"&order=created_at.asc&select=*",{headers:headers(GOALADS_KEY)});let m=await r.json();
+ document.getElementById('msgs').innerHTML=m.map(x=>'<p><b>'+(x.sender==='admin'?'Goalads':'You')+':</b> '+x.message+'</p>').join('')||'<p>Hi, how can we help?</p>'}
+function toggleChat(){let b=document.getElementById('chatBox');b.style.display=b.style.display==='block'?'none':'block';if(b.style.display==='block')loadChat()}
+async function sendChat(){let t=document.getElementById('chatInput').value.trim();if(!t)return;await getChat();
+ await fetch(GOALADS_URL+"/rest/v1/chat_messages",{method:"POST",headers:headers(GOALADS_KEY),body:JSON.stringify({chat_id:chatId,sender:'user',message:t})});
+ document.getElementById('chatInput').value='';loadChat()}
+</script></body></html>
